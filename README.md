@@ -1,0 +1,22 @@
+# Maykel Tohme — Portfolio Website
+
+Open `index.html` in any browser to view the site.
+
+## Editing (the only file you need)
+All text lives in **`content.js`**. Open it in Notepad or VS Code, change the words between quotes, save, refresh the browser.
+
+- **Add a project:** copy one `{ ... },` block inside `projects`, paste it below, edit it.
+- **Add a photo/render:** drop the image into the `images/` folder and set `image: "images/your-file.jpg"`.
+  With `image: ""` the card shows a technical schematic chosen by `drawing`
+  (`uav`, `arm`, `rod`, `sub`, `suspension`, `airfoil`, `network`, `frame`, `quad`, `sensor`, `building`, `code`).
+- **Add a link to a project** (GitHub, video, report): set `link: "https://..."`.
+- **Update your CV:** replace `files/Maykel_Tohme_CV.pdf` with the new PDF (same name).
+- **Hide a button:** set `email`, `linkedin`, `github` or `cv` to `""`.
+
+## Putting it online (free)
+**GitHub Pages:** create a repository named `MiT506.github.io`, upload every file in this folder,
+then go to Settings → Pages → Branch: `main` → Save. The site appears at https://MiT506.github.io.
+
+**Netlify Drop:** go to https://app.netlify.com/drop and drag this whole folder onto the page.
+
+Files: `index.html` (structure) · `styles.css` (look) · `script.js` (rendering + animated drawing) · `content.js` (your content).

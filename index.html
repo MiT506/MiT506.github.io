@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maykel Tohme · Robotics</title>
+<meta name="claude:search" content="A personal engineering portfolio website for a mechanical engineering student focused on robotics. The opening screen is styled like a technical drawing sheet with an animated robot arm and soft gripper, a title block with name and degree, then research timeline, filterable project cards with schematics, experience, skills and contact. Also known as a resume site or CV website.">
+<meta name="description" content="Portfolio of Maykel Tohme, mechanical engineering student at AUB working in robotics, soft manipulation and autonomous aircraft.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="mark" href="#top" id="brand">M. Tohme</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- Drawing sheet hero -->
+  <section class="sheet-wrap">
+    <div class="sheet">
+      <div class="zones zx" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+      <div class="zones zy" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+      <div class="drawing">
+        <svg id="arm" viewBox="0 0 1000 560" role="img" aria-label="Technical drawing of a two-link robot arm holding an object with soft fingers"></svg>
+        <div class="readout" id="readout" aria-hidden="true"></div>
+      </div>
+      <div class="tblock">
+        <div class="tb-name"><span class="tb-l">Engineer</span><h1 id="h-name">Maykel Tohme</h1></div>
+        <div class="tb-role"><span class="tb-l">Discipline</span><span id="h-role"></span></div>
+        <div><span class="tb-l">Institution</span><span id="h-inst"></span></div>
+        <div><span class="tb-l">Degree</span><span id="h-deg"></span></div>
+        <div><span class="tb-l">Location</span><span id="h-loc"></span></div>
+        <div><span class="tb-l">Sheet</span><span>1 of 6 · Rev. 2026</span></div>
+      </div>
+    </div>
+    <div class="intro">
+      <p class="tagline" id="h-tag"></p>
+      <div class="ctas" id="ctas"></div>
+    </div>
+  </section>
+
+  <section class="band" id="about">
+    <div class="wrap">
+      <div class="sec-head"><h2>About</h2></div>
+      <div class="about">
+        <div class="about-text" id="about-text"></div>
+        <aside class="about-side">
+          <dl class="facts" id="facts"></dl>
+          <h3>Research interests</h3>
+          <ul class="interests" id="interests"></ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="research">
+    <div class="wrap">
+      <div class="sec-head"><h2>Research</h2></div>
+      <ol class="timeline" id="timeline"></ol>
+    </div>
+  </section>
+
+  <section class="band" id="projects">
+    <div class="wrap">
+      <div class="sec-head"><h2>Projects</h2></div>
+      <div class="filters" id="filters" role="tablist" aria-label="Filter projects"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="band alt" id="experience">
+    <div class="wrap">
+      <div class="sec-head"><h2>Experience</h2></div>
+      <div class="exp" id="exp"></div>
+    </div>
+  </section>
+
+  <section class="band" id="skills">
+    <div class="wrap">
+      <div class="sec-head"><h2>Skills</h2></div>
+      <div class="skills" id="skillgrid"></div>
+    </div>
+  </section>
+
+  <section class="band contact" id="contact">
+    <div class="wrap contact-in">
+      <div>
+        <h2>Let's build something that moves.</h2>
+        <p>Open to research positions, internships and collaborations in robotics and autonomous systems.</p>
+      </div>
+      <div class="contact-links" id="contact-links"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap"><span id="foot-name"></span><span>Drawn in Beirut · Not to scale</span></div></footer>
+
+<script src="content.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
