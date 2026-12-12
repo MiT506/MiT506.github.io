@@ -13,11 +13,6 @@ All text lives in **`content.js`**. Open it in Notepad or VS Code, change the wo
 - **Update your CV:** replace `files/Maykel_Tohme_CV.pdf` with the new PDF (same name).
 - **Hide a button:** set `email`, `linkedin`, `github` or `cv` to `""`.
 
-## Visitor statistics
-1. Sign up free at https://www.goatcounter.com/signup and choose a code (e.g. `maykel`).
-2. In `content.js`, set `goatcounter: "maykel"` and push.
-3. See visits, countries, referrers (LinkedIn, Google…) and button clicks at https://maykel.goatcounter.com.
-
 ## Putting it online (free)
 **GitHub Pages:** create a repository named `MiT506.github.io`, upload every file in this folder,
 then go to Settings → Pages → Branch: `main` → Save. The site appears at https://MiT506.github.io.
