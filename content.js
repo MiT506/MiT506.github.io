@@ -6,6 +6,8 @@
    • Images: put a file in the /images folder and write its name, e.g.
        image: "images/baja-suspension.jpg"
      Leave image: "" and the site draws a technical schematic instead.
+   • Videos: put an .mp4 in /images and write video: "images/test-run.mp4".
+     A video plays (muted, looping) in the project viewer.
    • "drawing" picks that schematic: uav, arm, rod, sub, suspension,
      airfoil, network, frame, sensor, quad, building, code.
    • Delete a whole block to remove it. Save, then refresh the browser.
@@ -127,6 +129,7 @@ window.PORTFOLIO = {
       year: "2026",
       drawing: "rod",
       image: "",
+      video: "",
       summary: "Nonsmooth DER solver simulating a deformable finger wrapping an object, validated against continuum elastica.",
       stats: [["Model", "Discrete Elastic Rod"], ["Contact", "Active set + friction"]],
       tags: ["DER", "MATLAB", "Python"],
@@ -138,6 +141,7 @@ window.PORTFOLIO = {
       year: "2026",
       drawing: "uav",
       image: "",
+      video: "",
       summary: "Custom firefighting aircraft in PX4 SITL / Gazebo with hull–water interaction, porpoising and autonomous missions.",
       stats: [["Span", "2.03 m"], ["Stack", "ROS 2 · PX4 · Gazebo"]],
       tags: ["ROS 2", "PX4", "Gazebo"],
@@ -149,6 +153,7 @@ window.PORTFOLIO = {
       year: "2026 – Present",
       drawing: "uav",
       image: "",
+      video: "",
       summary: "Leading the design of an endurance RC aircraft built for future autonomous flight: aero and propulsion sizing, CG and static margin, control surfaces.",
       stats: [["Span", "1.8 m"], ["Mass", "≈ 2.6 kg"]],
       tags: ["MATLAB", "SolidWorks", "Aircraft design"],
@@ -160,6 +165,7 @@ window.PORTFOLIO = {
       year: "Ongoing",
       drawing: "quad",
       image: "",
+      video: "",
       summary: "Hands-on build integrating airframe, propulsion, flight electronics and wiring into a working vehicle.",
       stats: [["Type", "Quadcopter"], ["Focus", "Integration"]],
       tags: ["Electromechanical", "Flight controller"],
@@ -171,6 +177,7 @@ window.PORTFOLIO = {
       year: "2026 – Present",
       drawing: "sub",
       image: "",
+      video: "",
       summary: "Co-leading ASME AUB's design cycle across hull, propulsion, ballast and control surfaces, with an external-flow CFD drag workflow.",
       stats: [["Role", "Co-Leader"], ["CFD", "SST k-ω, y+ control"]],
       tags: ["ANSYS Fluent", "SolidWorks", "Team lead"],
@@ -182,6 +189,7 @@ window.PORTFOLIO = {
       year: "2026 – Present",
       drawing: "suspension",
       image: "",
+      video: "",
       summary: "Double A-arm geometry, camber through bump and rebound, shock selection, wheel hub design and worst-case load FEA.",
       stats: [["Role", "Subteam Lead"], ["Type", "Double A-arm"]],
       tags: ["SolidWorks", "FEA", "Vehicle dynamics"],
@@ -193,6 +201,7 @@ window.PORTFOLIO = {
       year: "2026",
       drawing: "airfoil",
       image: "",
+      video: "",
       summary: "Dual-slot flow control on a NACA 64A604 airfoil at 15° angle of attack, diagnosing stall and vortex shedding.",
       stats: [["Mesh", "C-mesh, y+ ≤ 1"], ["AoA", "15°"]],
       tags: ["ANSYS Fluent", "CFD"],
@@ -204,6 +213,7 @@ window.PORTFOLIO = {
       year: "2026",
       drawing: "frame",
       image: "",
+      video: "",
       summary: "Reverse-engineered CoreXY frame and gantry; stiffness and natural-frequency models with contacts and toolhead mass.",
       stats: [["Analysis", "Static + modal"], ["Tool", "ANSYS Mechanical"]],
       tags: ["ANSYS", "FEA", "Reverse engineering"],
@@ -215,6 +225,7 @@ window.PORTFOLIO = {
       year: "2026",
       drawing: "network",
       image: "",
+      video: "",
       summary: "PyTorch neural operator learning a PDE solution map, with mode and data ablations and a written paper.",
       stats: [["Params", "≈ 1.19M"], ["Rel. L2", "≈ 0.0065"]],
       tags: ["PyTorch", "Scientific ML"],
