@@ -8,7 +8,9 @@
      Leave image: "" and the site draws a technical schematic instead.
    • Videos: put an .mp4 in /images and write video: "images/test-run.mp4".
      A video plays (muted, looping) in the project viewer.
-   • "drawing" picks that schematic: uav, arm, rod, sub, suspension,
+   • More photos: images: ["images/a.jpg", "images/b.jpg"] adds a gallery strip.
+   • Extra buttons: buttons: [["Read the report", "files/report.pdf"]].
+   • "drawing" picks that schematic: uav, arm, rod, sub, suspension, truck,
      airfoil, network, frame, sensor, quad, building, code.
    • Delete a whole block to remove it. Save, then refresh the browser.
    ========================================================================== */
@@ -24,6 +26,9 @@ window.PORTFOLIO = {
   graduation: "Expected May 2028",
   location: "Beirut, Lebanon",
   gpa: "4.0 / 4.0 · Dean's Honor List every semester",
+
+  /* Your portrait (square photo works best). "" hides it. */
+  photo: "images/profile.jpg",
 
   /* ---------- Links (leave "" to hide a button) ---------- */
   email: "mit12@mail.aub.edu",
@@ -94,6 +99,8 @@ window.PORTFOLIO = {
       org: "AUB · Dr. Samir Mustapha",
       dates: "Aug – Dec 2025",
       summary: "Corrosion monitoring that links hyperspectral imaging and resistivity measurements to material condition.",
+      image: "images/corrosion-team.jpg",
+      caption: "Team presentation: SWIR hyperspectral imaging for non-destructive detection of chloride ingress in painted and unpainted concrete.",
       points: [
         "Specimen preparation, hyperspectral acquisition and processing, electrical resistivity measurements.",
         "Classification and regression models in Python and MATLAB."
@@ -176,6 +183,19 @@ window.PORTFOLIO = {
       link: ""
     },
     {
+      title: "Wireless 8-Wheel Dump Truck with VR Driving",
+      category: "Robotics & Autonomy",
+      year: "2026",
+      drawing: "truck",
+      image: "images/dumptruck-1.jpg",
+      video: "images/dumptruck-drive.mp4",
+      images: ["images/dumptruck-1.jpg", "images/dumptruck-gearbox.jpg", "images/dumptruck-controls.jpg"],
+      summary: "Four-axle RC dump truck driven from a custom steering wheel and pedal rig over MQTT. It has four steering modes including crab, a servo-shifted gearbox with two forward and two reverse speeds, a servo-tipped bed, and an ESP32 FPV camera on a pan-tilt head that follows the driver's phone in VR.",
+      stats: [["Steering", "4 modes, incl. crab"], ["Control", "ESP32 · MQTT · Python"]],
+      tags: ["ESP32", "MQTT", "Python", "Servo control", "Mechanism design", "FPV"],
+      link: ""
+    },
+    {
       title: "Human-Powered Submarine",
       category: "Mechanical Design",
       year: "2026 – Present",
@@ -212,15 +232,17 @@ window.PORTFOLIO = {
       link: ""
     },
     {
-      title: "Voron Trident: Structural & Modal FEA",
-      category: "Simulation & Analysis",
+      title: "Trident-Lite 150: Voron-Inspired Motion Platform",
+      category: "Mechanical Design",
       year: "2026",
       drawing: "frame",
-      image: "",
-      video: "",
-      summary: "Reverse-engineered CoreXY frame and gantry; stiffness and natural-frequency models with contacts and toolhead mass.",
-      stats: [["Analysis", "Static + modal"], ["Tool", "ANSYS Mechanical"]],
-      tags: ["ANSYS", "FEA", "Reverse engineering"],
+      image: "images/trident-build-poster.jpg",
+      video: "images/trident-build.mp4",
+      images: [],
+      summary: "A Voron-Trident-inspired XYZ motion platform with a 150 × 150 mm bed: designed, built and analysed. Covers welded frame, gantry and Z-carriage design, load cases and ANSYS structural and modal FEA of the critical parts.",
+      stats: [["Bed", "150 × 150 mm"], ["Analysis", "ANSYS static + modal"]],
+      tags: ["SolidWorks", "ANSYS", "FEA", "Design & build"],
+      buttons: [["Watch the full walkthrough (10 min)", "images/trident-walkthrough.mp4"]],
       link: ""
     },
     {

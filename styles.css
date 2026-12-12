@@ -293,3 +293,26 @@ h3{font-size:20px;font-weight:600}
 .pal .empty{padding:14px 12px;color:var(--soft)}
 .pal-foot{padding:8px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--soft)}
 @media (max-width:600px){.kbtn kbd{display:none}}
+
+/* portrait with gear ring */
+.portrait{position:relative;width:min(220px,52vw);aspect-ratio:1;margin:0 0 28px}
+.portrait img{position:absolute;inset:13%;width:74%;height:74%;object-fit:cover;border-radius:50%;filter:saturate(.92) contrast(1.03);
+  box-shadow:0 0 0 3px #0a0c0f,0 0 0 4px rgba(201,151,63,.6),0 20px 50px -20px #000}
+.p-ring{position:absolute;inset:0;width:100%;height:100%}
+.p-ring path{fill:var(--brass);stroke:var(--brass2);stroke-width:1}
+
+/* media gallery + extras */
+.thumbs{display:flex;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);overflow-x:auto;background:#080b10}
+.thumbs button{flex:none;width:76px;height:52px;padding:0;border:1.5px solid var(--line);border-radius:4px;overflow:hidden;cursor:pointer;background:#0b1220;position:relative}
+.thumbs button[aria-pressed=true]{border-color:var(--brass)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.play{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(7,9,12,.7);border:1.5px solid var(--brass)}
+.play::before{content:"";position:absolute;left:12px;top:9px;border-left:12px solid var(--brass);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.thumbs .play{width:24px;height:24px;margin:-12px 0 0 -12px}.thumbs .play::before{left:8px;top:5px;border-left-width:9px;border-top-width:6px;border-bottom-width:6px}
+.media video,.media img{background:#000}
+.more-row{display:flex;flex-wrap:wrap;gap:8px 22px}
+.more-row:empty{display:none}
+.r-fig{margin:4px 0 16px}
+.r-fig img{width:100%;max-width:560px;border-radius:6px;border:1px solid var(--line);display:block}
+.r-fig figcaption{font-size:14px;color:var(--soft);margin-top:8px;max-width:560px}
+.viewer .media img{object-fit:contain}

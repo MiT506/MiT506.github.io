@@ -9,6 +9,9 @@ All text lives in **`content.js`**. Open it in Notepad or VS Code, change the wo
 - **Add a photo/render:** drop the image into the `images/` folder and set `image: "images/your-file.jpg"`.
   With `image: ""` the card shows a technical schematic chosen by `drawing`
   (`uav`, `arm`, `rod`, `sub`, `suspension`, `airfoil`, `network`, `frame`, `quad`, `sensor`, `building`, `code`).
+- **Video / gallery:** `video: "images/clip.mp4"` (plays muted, looping) and `images: ["images/a.jpg", ...]` for a thumbnail strip. Keep videos short and under ~10 MB.
+- **Extra buttons:** `buttons: [["Read the report", "files/report.pdf"]]`.
+- **Portrait:** replace `images/profile.jpg`.
 - **Add a link to a project** (GitHub, video, report): set `link: "https://..."`.
 - **Update your CV:** replace `files/Maykel_Tohme_CV.pdf` with the new PDF (same name).
 - **Hide a button:** set `email`, `linkedin`, `github` or `cv` to `""`.

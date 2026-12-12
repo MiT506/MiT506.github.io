@@ -63,7 +63,7 @@ if (/^[a-z0-9-]+$/.test(gc)) {
 }
 
 /* ---------- about ---------- */
-$("about-text").innerHTML = (P.about || []).map(p => `<p>${esc(p)}</p>`).join("");
+$("about-text").innerHTML = (P.photo ? `<figure class="portrait"><svg class="p-ring" viewBox="-110 -110 220 220" aria-hidden="true"><path id="p-gear" fill-rule="evenodd" d="${gearD(60, 3.4, { bore: 96 })}"/></svg><img src="${esc(P.photo)}" alt="Portrait of ${esc(P.name)}"></figure>` : "") + (P.about || []).map(p => `<p>${esc(p)}</p>`).join("");
 $("facts").innerHTML = (P.facts || []).map(f => `<div><dt>${esc(f.label)}</dt><dd data-v="${esc(f.value)}">${esc(f.value)}</dd></div>`).join("");
 $("interests").innerHTML = (P.interests || []).map(i => `<li>${esc(i)}</li>`).join("");
 
@@ -78,6 +78,7 @@ $("timeline").innerHTML = research.map((r, i) => `
       <div class="tl-body" id="rb-${i}"><div>
         <p>${esc(r.summary)}</p>
         ${(r.points && r.points.length) ? `<ul>${r.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+        ${r.image ? `<figure class="r-fig"><img src="${esc(r.image)}" alt="${esc(r.caption || r.title)}" loading="lazy">${r.caption ? `<figcaption>${esc(r.caption)}</figcaption>` : ""}</figure>` : ""}
         ${tags(r.tags)}
       </div></div>
     </div></li>`).join("");
@@ -99,14 +100,21 @@ const SCHEM = {
   airfoil: () => `<g transform="rotate(15 150 96)"><path class="d-shade" d="M60 96 C70 70 150 66 250 92 C150 104 80 108 60 96Z"/><rect class="d-dim" x="132" y="80" width="10" height="3"/><rect class="d-dim" x="182" y="82" width="10" height="3"/></g>${[40,60,130,150].map((y,i)=>`<path class="d-thin" stroke-dasharray="2 4" d="M10 ${y} C90 ${y-(i<2?22:-10)} 200 ${y-(i<2?30:-4)} 312 ${y-(i<2?12:-16)}"/>`).join("")}<path class="d-dim" d="M60 96 h70 M118 96 a58 58 0 0 0 -2 -15"/><text class="d-lbl" x="126" y="114">α = 15°</text>`,
   network: () => { const L=[[60,4],[130,6],[200,6],[264,3]]; let s=""; L.forEach(([x,n],li)=>{for(let i=0;i<n;i++){const y=90+(i-(n-1)/2)*24; if(li<L.length-1){const [x2,n2]=L[li+1]; for(let j=0;j<n2;j++) s+=`<path class="d-thin" opacity=".35" d="M${x} ${y}L${x2} ${90+(j-(n2-1)/2)*24}"/>`;}}}); L.forEach(([x,n],li)=>{for(let i=0;i<n;i++) s+=`<circle class="${li===1||li===2?'d-shade':'d-fill'}" cx="${x}" cy="${90+(i-(n-1)/2)*24}" r="7"/>`;}); return s+`<text class="d-lbl" x="165" y="172" text-anchor="middle">Fourier layers</text>`; },
   frame: () => `<g class="d-ink" style="stroke-width:3"><path d="M80 60 L200 40 L270 70 L150 92Z M80 60 V150 M200 40 V128 M270 70 V160 M150 92 V182 M80 150 L150 182 L270 160"/></g><path class="d-dim" style="stroke-width:2.5" d="M100 98 L240 76"/><rect class="d-shade" x="150" y="76" width="26" height="18"/>`,
+  truck: () => `<path class="d-shade" d="M150 46 L292 40 L284 112 L150 112Z"/><rect class="d-fill" x="40" y="70" width="104" height="42" rx="4"/><rect class="d-shade" x="58" y="50" width="34" height="22" rx="3"/><path class="d-ink" d="M30 118 H296"/>${[66,108,214,256].map(x=>`<circle class="d-fill" cx="${x}" cy="132" r="17"/><circle class="d-acc" cx="${x}" cy="132" r="3"/>`).join("")}<path class="d-dim" d="M150 112 L150 46 M150 46 a66 66 0 0 1 22 -6"/><text class="d-lbl" x="176" y="30">tip</text>`,
   arm: () => `<rect class="d-hatch" x="50" y="150" width="80" height="14"/><path class="d-ink" style="stroke-width:10;stroke-linecap:round" d="M90 150 L120 90 L210 70"/><circle class="d-fill" cx="90" cy="148" r="9"/><circle class="d-fill" cx="120" cy="90" r="8"/><path class="d-ink" style="stroke-width:4" d="M214 60 q20 -10 30 8 M214 80 q20 10 30 -8"/>`,
   sensor: () => `<rect class="d-shade" x="40" y="60" width="80" height="60" rx="6"/><circle class="d-fill" cx="80" cy="90" r="18"/>${[0,1,2,3,4,5].map(i=>`<rect x="${150+i*24}" y="${40+i*6}" width="18" height="${100-i*12}" class="${i%2?'d-shade':'d-fill'}"/>`).join("")}`,
   building: () => `<path class="d-ink" d="M30 150 H290 M50 150 V70 H270 V150"/><path class="d-dim" style="stroke-width:3" d="M60 90 H250 V130 M120 90 V130 M190 90 V130"/>`,
   code: () => `<path class="d-ink" style="stroke-width:4" d="M110 60 L70 92 L110 124 M210 60 L250 92 L210 124 M175 50 L145 134"/>`
 };
 const schem = k => `<svg viewBox="0 0 320 180" aria-hidden="true">${(SCHEM[k] || SCHEM.code)()}</svg>`;
-const media = (p, big) => p.video ? `<video src="${esc(p.video)}" ${p.image ? `poster="${esc(p.image)}" ` : ""}muted loop playsinline autoplay preload="metadata"></video>`
-  : p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy">` : schem(p.drawing);
+const mediaList = p => {
+  const imgs = (Array.isArray(p.images) && p.images.length) ? p.images : (p.image ? [p.image] : []);
+  return [...(p.video ? [{ v: p.video, poster: p.image || imgs[0] || "" }] : []), ...imgs.map(i => ({ i }))];
+};
+const one = (m, p) => !m ? schem(p.drawing)
+  : m.v ? `<video src="${esc(m.v)}" ${m.poster ? `poster="${esc(m.poster)}" ` : ""}muted loop playsinline autoplay preload="metadata"></video>`
+  : `<img src="${esc(m.i)}" alt="${esc(p.title)}" loading="lazy">`;
+const media = p => { const m = mediaList(p)[0]; return m && m.v && m.poster ? `<img src="${esc(m.poster)}" alt="${esc(p.title)}" loading="lazy">` + `<span class="play" aria-hidden="true"></span>` : one(m, p); };
 
 /* ---------- projects: gear selector ---------- */
 const projects = P.projects || [];
@@ -127,12 +135,18 @@ function buildDial() {
 function renderViewer(anim) {
   const p = list[idx], v = $("viewer");
   if (!p) { v.innerHTML = `<div class="v-body"><p>No projects in this category yet.</p></div>`; return; }
-  v.innerHTML = `<div class="media">${media(p, true)}</div><div class="v-body">
+  const ml = mediaList(p);
+  v.innerHTML = `<div class="media" id="stage">${one(ml[0], p)}</div>${ml.length > 1 ? `<div class="thumbs">${ml.map((m, k) => `<button data-k="${k}" aria-label="${m.v ? "Video" : "Photo " + k}" aria-pressed="${k === 0}">${m.v ? (m.poster ? `<img src="${esc(m.poster)}" alt="">` : "") + `<span class="play" aria-hidden="true"></span>` : `<img src="${esc(m.i)}" alt="" loading="lazy">`}</button>`).join("")}</div>` : ""}<div class="v-body">
     <span class="yr">${esc([p.year, p.category].filter(Boolean).join(" · "))}</span>
     <h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>
     ${(p.stats && p.stats.length) ? `<dl class="stats">${p.stats.map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join("")}</dl>` : ""}
     ${tags(p.tags)}
-    ${p.link ? `<a class="more" href="${esc(p.link)}"${ext(p.link)}>View project →</a>` : ""}</div>`;
+    <div class="more-row">${(p.buttons || []).map(([t, h]) => `<a class="more" href="${esc(h)}"${ext(h) || ' target="_blank" rel="noopener"'}>${esc(t)} →</a>`).join("")}${p.link ? `<a class="more" href="${esc(p.link)}"${ext(p.link)}>View project →</a>` : ""}</div></div>`;
+  v.querySelector(".thumbs")?.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    $("stage").innerHTML = one(ml[+b.dataset.k], p);
+    v.querySelectorAll(".thumbs button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  });
   if (anim && !reduce) { v.classList.remove("swap"); void v.offsetWidth; v.classList.add("swap"); }
   $("dial-count").textContent = `${idx + 1} of ${N()}`;
   $("hub-t").textContent = `${idx + 1} / ${N()}`;
@@ -289,6 +303,7 @@ drawing.addEventListener("pointerup", stop); drawing.addEventListener("pointerca
 /* mini gear in header */
 const mini = $("mini-gear"); mini.innerHTML = `<path fill-rule="evenodd" d="${gearD(10, 2, { bore: 3 })}"/>`;
 const miniPath = mini.firstElementChild;
+const pGear = document.getElementById("p-gear");
 
 /* ---------- scroll-linked bits ---------- */
 let sy = scrollY;
@@ -303,6 +318,7 @@ function tick(t) {
   phi += (sy - prevSy) * 0.5; prevSy = sy;
   if (heroVis) drawHero(phi);
   miniPath.setAttribute("transform", `rotate(${(sy * 0.4).toFixed(1)})`);
+  if (pGear) pGear.setAttribute("transform", `rotate(${(-phi / 5 - sy * 0.08).toFixed(2)})`);
   const h = document.documentElement.scrollHeight - innerHeight; $("progress").style.width = (h > 0 ? sy / h * 100 : 0) + "%";
   dAng += (dTarget - dAng) * (reduce ? 1 : Math.min(dt * 0.012, 1));
   const dg = dial.querySelector("#dg");
