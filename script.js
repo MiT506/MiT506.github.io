@@ -208,7 +208,7 @@ const arcPt = (r, a) => [BX + r * Math.cos(rad(a)), BY - r * Math.sin(rad(a))];
 const [ax1, ay1] = arcPt(R + 20, 28), [ax2, ay2] = arcPt(R + 20, 128);
 const dn = []; for (let i = 0; i <= 9; i++) { const a = Math.PI * (0.95 + i * 0.12), r = i < 3 ? 52 - i * 4 : 40; dn.push([860 + r * Math.cos(a) * (i < 3 ? 1.5 - i * 0.15 : 1), 140 + r * Math.sin(a)]); }
 svg.innerHTML = `
-<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#0b3a6c"/><line x1="0" y1="0" x2="0" y2="8" stroke="rgba(220,236,255,.7)" style="stroke-width:1.2"/></pattern>
+<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#0b1220"/><line x1="0" y1="0" x2="0" y2="8" stroke="rgba(220,236,255,.7)" style="stroke-width:1.2"/></pattern>
 <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffb07a"/></marker>
 <marker id="ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dcecff"/></marker></defs>
 <path class="d-trace" d="M${ax1} ${ay1} A${R + 20} ${R + 20} 0 0 0 ${ax2} ${ay2}"/>
@@ -233,8 +233,8 @@ svg.innerHTML = `
     <path id="a2" class="d-dim" marker-end="url(#ar)"/>
     <rect class="d-shade" x="${L2 - 4}" y="-34" width="16" height="68" rx="2"/>
     <circle class="d-hatch" cx="${L2 + 52}" cy="0" r="24"/>
-    <path id="fu" class="d-ink" style="stroke-width:13;stroke-linecap:round"/><path id="fu2" stroke="#0b3a6c" fill="none" style="stroke-width:8;stroke-linecap:round"/>
-    <path id="fl" class="d-ink" style="stroke-width:13;stroke-linecap:round"/><path id="fl2" stroke="#0b3a6c" fill="none" style="stroke-width:8;stroke-linecap:round"/>
+    <path id="fu" class="d-ink" style="stroke-width:13;stroke-linecap:round"/><path id="fu2" stroke="#0b1220" fill="none" style="stroke-width:8;stroke-linecap:round"/>
+    <path id="fl" class="d-ink" style="stroke-width:13;stroke-linecap:round"/><path id="fl2" stroke="#0b1220" fill="none" style="stroke-width:8;stroke-linecap:round"/>
     <circle class="d-fill" r="13"/><circle class="d-acc" r="3.5"/>
   </g>
   <circle class="d-fill" r="18"/><circle class="d-acc" r="4.5"/>
@@ -303,6 +303,68 @@ function tick(t) {
 }
 drawHero(0); requestAnimationFrame(tick);
 
+
+/* ---------- CAD crosshair with reach check ---------- */
+{
+  const xh = $("xh"), lbl = xh.querySelector("b"), xv = xh.querySelector(".xv"), xz = xh.querySelector(".xhz"), pt = svg.createSVGPoint();
+  drawing.addEventListener("pointermove", e => {
+    const r = drawing.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+    xv.style.left = mx + "px"; xz.style.top = my + "px";
+    pt.x = e.clientX; pt.y = e.clientY; const m = svg.getScreenCTM(); if (!m) return;
+    const v = pt.matrixTransform(m.inverse()), x = v.x - BX, y = BY - v.y, d = Math.hypot(x, y), ok = d <= R && d >= Math.abs(L1 - L2);
+    lbl.textContent = `x ${x.toFixed(0).padStart(5)} mm\ny ${y.toFixed(0).padStart(5)} mm\nr ${d.toFixed(0).padStart(5)} mm  ${ok ? "reachable" : "out of reach"}`;
+    lbl.className = ok ? "ok" : "";
+    lbl.style.left = mx + "px"; lbl.style.top = my + "px";
+    lbl.style.transform = `translate(${mx > r.width - 220 ? "calc(-100% - 12px)" : "12px"},${my > r.height - 80 ? "calc(-100% - 12px)" : "12px"})`;
+  });
+}
+
+/* ---------- spotlight glow ---------- */
+document.querySelectorAll(".viewer,.tl-card,.exp article").forEach(el => el.classList.add("spot"));
+const markSpots = () => document.querySelectorAll(".card").forEach(el => el.classList.add("spot"));
+markSpots(); new MutationObserver(markSpots).observe($("grid"), { childList: true });
+document.addEventListener("pointermove", e => {
+  const el = e.target.closest && e.target.closest(".spot"); if (!el) return;
+  const r = el.getBoundingClientRect(); el.style.setProperty("--mx", (e.clientX - r.left) + "px"); el.style.setProperty("--my", (e.clientY - r.top) + "px");
+}, { passive: true });
+
+/* ---------- command palette ---------- */
+{
+  const pal = $("pal"), inp = $("pal-in"), ul = $("pal-list"), go = id => document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+  const items = [
+    ...["about", "research", "projects", "experience", "skills", "contact"].map(id => ({ t: id[0].toUpperCase() + id.slice(1), k: "Section", run: () => go(id) })),
+    ...projects.map((p, i) => ({ t: p.title, k: "Project", s: (p.tags || []).join(" ") + " " + (p.category || ""), run: () => { setView("gear"); setCat("All"); select(i); go("projects"); } })),
+    ...research.map((r, i) => ({ t: r.title, k: "Research", s: (r.tags || []).join(" ") + " " + r.org, run: () => { openResearch(i, true); $("r-" + i).scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); } })),
+    ...links.map(l => ({ t: l.label, k: "Link", run: () => { if (/^https?:/.test(l.href)) window.open(l.href, "_blank", "noopener"); else location.href = l.href; } }))
+  ];
+  let shown = [], sel = 0, back = null;
+  const score = (it, q) => { if (!q) return 1; const h = (it.t + " " + it.k + " " + (it.s || "")).toLowerCase(); return q.split(/\s+/).every(w => h.includes(w)) ? (it.t.toLowerCase().startsWith(q) ? 3 : 2) : 0; };
+  const paint = () => {
+    const q = inp.value.trim().toLowerCase();
+    shown = items.map(it => [it, score(it, q)]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+    sel = Math.min(sel, Math.max(shown.length - 1, 0));
+    ul.innerHTML = shown.length ? shown.map((it, i) => `<li role="option" data-i="${i}" class="${i === sel ? "on" : ""}" aria-selected="${i === sel}">${esc(it.t)}<span>${esc(it.k)}</span></li>`).join("") : `<li class="empty">Nothing matches “${esc(inp.value)}”</li>`;
+    ul.querySelector(".on")?.scrollIntoView({ block: "nearest" });
+  };
+  const open = () => { back = document.activeElement; pal.hidden = false; inp.value = ""; sel = 0; paint(); inp.focus(); };
+  const close = () => { pal.hidden = true; back?.focus?.(); };
+  const run = i => { const it = shown[i]; if (!it) return; close(); it.run(); };
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) $("kbtn").querySelector("kbd").textContent = "⌘K";
+  $("kbtn").addEventListener("click", open);
+  inp.addEventListener("input", () => { sel = 0; paint(); });
+  inp.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown") { e.preventDefault(); sel = Math.min(sel + 1, shown.length - 1); paint(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); sel = Math.max(sel - 1, 0); paint(); }
+    else if (e.key === "Enter") { e.preventDefault(); run(sel); }
+  });
+  ul.addEventListener("click", e => { const li = e.target.closest("li[data-i]"); if (li) run(+li.dataset.i); });
+  pal.addEventListener("click", e => { if (e.target === pal) close(); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !pal.hidden) { close(); return; }
+    const typing = /input|textarea|select/i.test(document.activeElement?.tagName || "");
+    if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") || (e.key === "/" && !typing && pal.hidden)) { e.preventDefault(); pal.hidden ? open() : close(); }
+  });
+}
 /* ---------- reveal, counters, active nav ---------- */
 const countUp = dd => {
   const raw = dd.dataset.v, m = raw.match(/^([\d.]+)(.*)$/); if (!m || reduce) return;

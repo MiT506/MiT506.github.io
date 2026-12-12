@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maykel Tohme · Robotics</title>
-<meta name="claude:search" content="An interactive engineering portfolio website for a mechanical engineering student focused on robotics. A blueprint-blue drawing sheet opens the page with a brass gear train that turns on scroll and drag and drives a robot arm; projects are browsed by rotating a large gear selector, with research timeline, experience, skills and contact below. Also known as a resume site or CV website.">
+<meta name="claude:search" content="An interactive engineering portfolio website for a mechanical engineering student focused on robotics. A dark blueprint drawing sheet opens the page with a brass gear train that turns on scroll and drag and drives a robot arm, with a measuring crosshair; a command palette jumps anywhere; projects are browsed by rotating a large gear selector, with research timeline, experience, skills and contact below. Also known as a resume site or CV website.">
 <meta name="description" content="Portfolio of Maykel Tohme, mechanical engineering student at AUB working in robotics, soft manipulation and autonomous aircraft.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,6 +18,7 @@
   <nav class="nav" aria-label="Sections">
     <a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
   </nav>
+  <button class="kbtn" id="kbtn" aria-label="Search the site">Search <kbd>Ctrl K</kbd></button>
   <div class="progress" aria-hidden="true"><i id="progress"></i></div>
 </header>
 
@@ -29,7 +30,8 @@
       <div class="drawing" id="drawing">
         <svg id="arm" viewBox="0 0 1000 560" role="img" aria-label="Blueprint of a gear train driving a two-link robot arm with soft fingers. Drag to turn the gears."></svg>
         <div class="readout" id="readout" aria-hidden="true"></div>
-        <div class="hint" id="hint">Drag the drawing to turn the gears</div>
+        <div class="xh" id="xh" aria-hidden="true"><i class="xv"></i><i class="xhz"></i><b></b></div>
+        <div class="hint" id="hint">Drag to turn the gears · hover to measure reach</div>
       </div>
       <div class="tblock">
         <div class="tb-name"><span class="tb-l">Engineer</span><h1 id="h-name">Maykel Tohme</h1></div>
@@ -118,6 +120,11 @@
 </main>
 
 <footer class="foot"><div class="wrap"><span id="foot-name"></span><span>Drawn in Beirut · Not to scale</span></div></footer>
+
+<div class="pal" id="pal" hidden role="dialog" aria-modal="true" aria-label="Search the site">
+  <div class="pal-box"><input id="pal-in" placeholder="Jump to a project, research entry or section…" autocomplete="off" aria-controls="pal-list"><ul id="pal-list" role="listbox"></ul>
+  <div class="pal-foot">↑ ↓ to move · Enter to open · Esc to close</div></div>
+</div>
 
 <script src="content.js"></script>
 <script src="script.js"></script>
