@@ -28,3 +28,5 @@ then go to Settings → Pages → Branch: `main` → Save. The site appears at h
 **Netlify Drop:** go to https://app.netlify.com/drop and drag this whole folder onto the page.
 
 Files: `index.html` (structure) · `styles.css` (look) · `script.js` (rendering + animated drawing) · `content.js` (your content).
+
+**Tip:** after changing `styles.css`, `script.js` or `content.js`, bump the `?v=...` number at the bottom of `index.html` so browsers load the new version instead of a cached copy.

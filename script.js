@@ -108,7 +108,7 @@ const SCHEM = {
 };
 const schem = k => `<svg viewBox="0 0 320 180" aria-hidden="true">${(SCHEM[k] || SCHEM.code)()}</svg>`;
 const mediaList = p => {
-  const imgs = (Array.isArray(p.images) && p.images.length) ? p.images : (p.image ? [p.image] : []);
+  const imgs = (Array.isArray(p.images) && p.images.length) ? p.images : (p.image && !p.video ? [p.image] : []);
   return [...(p.video ? [{ v: p.video, poster: p.image || imgs[0] || "" }] : []), ...imgs.map(i => ({ i }))];
 };
 const one = (m, p) => !m ? schem(p.drawing)
