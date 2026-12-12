@@ -43,8 +43,8 @@ const links = [
   P.github && { href: P.github, label: "GitHub", icon: "gh", show: P.github.replace(/^https?:\/\//, "") }
 ].filter(Boolean);
 if (!P.cv && links[0]) links[0].pri = true;
-$("ctas").innerHTML = links.map(l => `<a class="btn${l.pri ? " pri" : ""}" href="${esc(l.href)}"${ext(l.href)}>${ICON[l.icon]}${esc(l.label)}</a>`).join("");
-$("contact-links").innerHTML = links.filter(l => l.show).map(l => `<a href="${esc(l.href)}"${ext(l.href)}><span>${esc(l.label)}</span><small>${esc(l.show)}</small></a>`).join("");
+$("ctas").innerHTML = links.map(l => `<a class="btn${l.pri ? " pri" : ""}" href="${esc(l.href)}"${ext(l.href)} data-goatcounter-click="hero-${esc(l.icon)}">${ICON[l.icon]}${esc(l.label)}</a>`).join("");
+$("contact-links").innerHTML = links.filter(l => l.show).map(l => `<a href="${esc(l.href)}"${ext(l.href)} data-goatcounter-click="contact-${esc(l.icon)}"><span>${esc(l.label)}</span><small>${esc(l.show)}</small></a>`).join("");
 if (P.email) {
   const cp = $("copy"); cp.hidden = false;
   cp.addEventListener("click", async () => {
@@ -52,6 +52,14 @@ if (P.email) {
     catch (e) { cp.textContent = P.email; }
     setTimeout(() => { cp.textContent = "Copy email address"; }, 2400);
   });
+}
+
+/* ---------- visitor statistics (GoatCounter) ---------- */
+const gc = String(P.goatcounter || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\.goatcounter\.com.*$/, "");
+if (/^[a-z0-9-]+$/.test(gc)) {
+  const s = document.createElement("script");
+  s.async = true; s.src = "https://gc.zgo.at/count.js"; s.dataset.goatcounter = `https://${gc}.goatcounter.com/count`;
+  document.head.appendChild(s);
 }
 
 /* ---------- about ---------- */

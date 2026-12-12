@@ -29,6 +29,10 @@ window.PORTFOLIO = {
   email: "mit12@mail.aub.edu",
   linkedin: "https://www.linkedin.com/in/maykel-tohme-749b363bb",
   github: "https://github.com/MiT506",
+  /* Visitor statistics (free, goatcounter.com). Write only your site code,
+     e.g. "maykel" if your dashboard is maykel.goatcounter.com. "" = off. */
+  goatcounter: "",
+
   cv: "",   /* e.g. "files/Maykel_Tohme_CV.pdf" (use a CV without your phone number) */
 
   /* ---------- About ---------- */
